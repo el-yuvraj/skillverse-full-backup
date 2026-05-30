@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, ChevronDown, Rocket } from "lucide-react";
+import { Menu, X, ChevronDown, Rocket, Zap } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,8 @@ const courses = [
   { name: "Java", path: "/courses/java" },
   { name: "DevOps", path: "/courses/devops" },
   { name: "Application Support", path: "/courses/application-support" },
-  { name: "AI Image Generation", path: "/courses/image-generation" }
+  { name: "AI Image Generation", path: "/courses/image-generation" },
+  { name: "Digital Marketing & SEO", path: "/courses/digital-marketing" }
 ];
 
 export default function Navbar() {
@@ -26,7 +27,7 @@ export default function Navbar() {
           <Link href="/">
             <div className="flex items-center space-x-2 cursor-pointer">
               <Rocket className="w-8 h-8 text-primary animate-pulse" />
-              <span className="font-bold text-xl tracking-tighter gradient-text">SkillVerse</span>
+              <span className="font-bold text-xl tracking-tighter gradient-text font-orbitron">SkillVerse</span>
             </div>
           </Link>
 
@@ -67,6 +68,9 @@ export default function Navbar() {
               <Link href="/technologies">
                 <span className={`cursor-pointer hover:text-primary transition-colors ${location === '/technologies' ? 'text-primary' : 'text-gray-300'}`}>Technologies</span>
               </Link>
+              <Link href="/experts">
+                <span className={`cursor-pointer hover:text-primary transition-colors ${location === '/experts' ? 'text-primary' : 'text-gray-300'}`}>Experts</span>
+              </Link>
               <Link href="/about">
                 <span className={`cursor-pointer hover:text-primary transition-colors ${location === '/about' ? 'text-primary' : 'text-gray-300'}`}>About</span>
               </Link>
@@ -74,10 +78,8 @@ export default function Navbar() {
           </div>
 
           <div className="hidden md:block">
-            <Link href="/register">
-              <Button className="glow-hover bg-primary/20 text-primary border border-primary hover:bg-primary hover:text-white transition-all duration-300">
-                Apply Now
-              </Button>
+            <Link href="/register" className="btn-apply">
+              <Zap className="w-4 h-4" /> Apply Now
             </Link>
           </div>
 

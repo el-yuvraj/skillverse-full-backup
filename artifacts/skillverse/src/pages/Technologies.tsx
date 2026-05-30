@@ -11,7 +11,8 @@ const TECHNOLOGIES = [
   {
     name: "HTML5",
     icon: Code2,
-    color: "text-orange-500",
+    gradient: "linear-gradient(135deg, #e34f26, #f06529)",
+    glow: "#e34f26",
     what: "The standard markup language for documents designed to be displayed in a web browser.",
     why: "It provides the basic structure of sites.",
     advantages: ["Semantic tags", "Accessibility", "SEO friendly"],
@@ -20,7 +21,8 @@ const TECHNOLOGIES = [
   {
     name: "CSS3",
     icon: Palette,
-    color: "text-blue-500",
+    gradient: "linear-gradient(135deg, #1572b6, #33a9dc)",
+    glow: "#1572b6",
     what: "Style sheet language used for describing the presentation of a document written in HTML.",
     why: "Essential for visual design and layout.",
     advantages: ["Responsive design", "Animations", "Modular code"],
@@ -29,7 +31,8 @@ const TECHNOLOGIES = [
   {
     name: "JavaScript",
     icon: FileCode,
-    color: "text-yellow-400",
+    gradient: "linear-gradient(135deg, #f7df1e, #f0a500)",
+    glow: "#f7df1e",
     what: "High-level, often just-in-time compiled language that conforms to the ECMAScript standard.",
     why: "Adds interactivity to web pages.",
     advantages: ["Versatility", "Rich ecosystem", "Full-stack capable"],
@@ -38,7 +41,8 @@ const TECHNOLOGIES = [
   {
     name: "Python",
     icon: Terminal,
-    color: "text-blue-400",
+    gradient: "linear-gradient(135deg, #3776ab, #ffd343)",
+    glow: "#3776ab",
     what: "Interpreted, high-level, general-purpose programming language.",
     why: "Great for data science, AI, and backend.",
     advantages: ["Readability", "Massive libraries", "Rapid development"],
@@ -47,7 +51,8 @@ const TECHNOLOGIES = [
   {
     name: "Java",
     icon: Coffee,
-    color: "text-red-500",
+    gradient: "linear-gradient(135deg, #e76f00, #5382a1)",
+    glow: "#e76f00",
     what: "Class-based, object-oriented programming language.",
     why: "Enterprise-level application development.",
     advantages: ["Platform independent", "Robust security", "Multithreading"],
@@ -56,7 +61,8 @@ const TECHNOLOGIES = [
   {
     name: "Docker",
     icon: Container,
-    color: "text-blue-400",
+    gradient: "linear-gradient(135deg, #0db7ed, #384d54)",
+    glow: "#0db7ed",
     what: "Platform as a service products that use OS-level virtualization to deliver software in packages called containers.",
     why: "Consistent environments across development and production.",
     advantages: ["Portability", "Scalability", "Isolation"],
@@ -65,7 +71,8 @@ const TECHNOLOGIES = [
   {
     name: "Kubernetes",
     icon: Network,
-    color: "text-blue-500",
+    gradient: "linear-gradient(135deg, #326ce5, #2e86de)",
+    glow: "#326ce5",
     what: "Open-source container-orchestration system for automating application deployment, scaling, and management.",
     why: "Manages complex containerized applications.",
     advantages: ["Auto-scaling", "Self-healing", "Load balancing"],
@@ -74,7 +81,8 @@ const TECHNOLOGIES = [
   {
     name: "Jenkins",
     icon: Wrench,
-    color: "text-red-400",
+    gradient: "linear-gradient(135deg, #d33833, #ef3d3a)",
+    glow: "#d33833",
     what: "Open source automation server.",
     why: "Automates parts of software development related to building, testing, and deploying.",
     advantages: ["Continuous Integration", "Plugins", "Community support"],
@@ -83,7 +91,8 @@ const TECHNOLOGIES = [
   {
     name: "Git",
     icon: GitBranch,
-    color: "text-orange-600",
+    gradient: "linear-gradient(135deg, #f05032, #e44c2e)",
+    glow: "#f05032",
     what: "Distributed version-control system for tracking changes in source code.",
     why: "Essential for team collaboration.",
     advantages: ["Branching", "Speed", "Data integrity"],
@@ -92,7 +101,8 @@ const TECHNOLOGIES = [
   {
     name: "GitHub",
     icon: Github,
-    color: "text-white",
+    gradient: "linear-gradient(135deg, #333333, #666666)",
+    glow: "#888888",
     what: "Provider of Internet hosting for software development and version control using Git.",
     why: "Code hosting and CI/CD pipelines.",
     advantages: ["Collaboration", "Actions", "Security"],
@@ -101,7 +111,8 @@ const TECHNOLOGIES = [
   {
     name: "Generative AI",
     icon: BrainCircuit,
-    color: "text-purple-400",
+    gradient: "linear-gradient(135deg, #8b5cf6, #a78bfa)",
+    glow: "#8b5cf6",
     what: "Type of artificial intelligence that can create new content.",
     why: "Automating content creation and problem solving.",
     advantages: ["Creativity", "Efficiency", "Personalization"],
@@ -110,7 +121,8 @@ const TECHNOLOGIES = [
   {
     name: "Prompt Engineering",
     icon: Sparkles,
-    color: "text-yellow-300",
+    gradient: "linear-gradient(135deg, #f59e0b, #fbbf24)",
+    glow: "#f59e0b",
     what: "Process of structuring text that can be interpreted and understood by a generative AI model.",
     why: "Maximizing the output quality of LLMs.",
     advantages: ["Precision", "Cost reduction", "Workflow automation"],
@@ -119,7 +131,8 @@ const TECHNOLOGIES = [
   {
     name: "Artificial Intelligence",
     icon: Cpu,
-    color: "text-cyan-400",
+    gradient: "linear-gradient(135deg, #06b6d4, #0891b2)",
+    glow: "#06b6d4",
     what: "Intelligence demonstrated by machines, as opposed to natural intelligence displayed by animals and humans.",
     why: "Solving complex problems at scale.",
     advantages: ["Pattern recognition", "Predictive modeling", "Automation"],
@@ -128,7 +141,8 @@ const TECHNOLOGIES = [
   {
     name: "DevOps",
     icon: Layers,
-    color: "text-green-400",
+    gradient: "linear-gradient(135deg, #22c55e, #16a34a)",
+    glow: "#22c55e",
     what: "Set of practices combining software development and IT operations to shorten the development lifecycle.",
     why: "Accelerates delivery of high-quality software.",
     advantages: ["Faster releases", "Collaboration", "Reliability"],
@@ -169,10 +183,29 @@ export default function Technologies() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Card className="glass-panel border-white/10 bg-white/5 h-full flex flex-col glow-hover group transition-all duration-300">
+                <Card 
+                  className="glass-panel border-white/10 bg-white/5 h-full flex flex-col group transition-all duration-300 relative tech-card overflow-hidden hover:-translate-y-2"
+                  style={{ boxShadow: `0 0 0 rgba(0,0,0,0)` }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.boxShadow = `0 10px 30px -10px ${tech.glow}60, 0 0 15px ${tech.glow}20`;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.boxShadow = `0 0 0 rgba(0,0,0,0)`;
+                  }}
+                >
+                  <div 
+                    className="absolute top-0 left-0 right-0 h-[3px]"
+                    style={{ background: tech.glow }}
+                  ></div>
                   <CardHeader>
                     <div className="flex items-center gap-4">
-                      <div className={`p-3 rounded-xl bg-white/5 border border-white/10 ${tech.color} group-hover:scale-110 transition-transform duration-300`}>
+                      <div 
+                        className="tech-icon-circle text-white shadow-lg"
+                        style={{ 
+                          background: tech.gradient,
+                          boxShadow: `0 0 15px ${tech.glow}60`
+                        }}
+                      >
                         <Icon className="w-8 h-8" />
                       </div>
                       <CardTitle className="text-xl text-white">{tech.name}</CardTitle>

@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
 import {
   Code2,
   BrainCircuit,
@@ -17,7 +18,13 @@ import {
   Award,
   Users,
   Star,
-  Quote
+  Quote,
+  TrendingUp,
+  Zap,
+  Mail,
+  Phone,
+  MapPin,
+  Send
 } from "lucide-react";
 
 const TYPING_PHRASES = [
@@ -76,6 +83,13 @@ const COURSES = [
     icon: ImageIcon,
     description: "Create stunning visuals using Midjourney, Stable Diffusion, and DALL-E.",
     color: "text-pink-400"
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing & SEO",
+    icon: TrendingUp,
+    description: "Master SEO, Google Ads, social media, and content marketing strategies.",
+    color: "text-pink-400"
   }
 ];
 
@@ -95,6 +109,7 @@ const TESTIMONIALS = [
 ];
 
 export default function Home() {
+  const { toast } = useToast();
   const [typingText, setTypingText] = useState("");
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -142,7 +157,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight font-orbitron">
               Learn. Build. <br />
               <span className="gradient-text">{typingText}</span>
               <span className="animate-pulse text-primary">|</span>
@@ -151,10 +166,8 @@ export default function Home() {
               Join our Free Internship Programs and Enhance Your Career with Industry-Relevant Skills. Step into the command center of your future.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/register">
-                <Button size="lg" className="w-full sm:w-auto text-lg px-8 glow-hover bg-primary text-black font-semibold hover:bg-primary/90">
-                  Apply Now
-                </Button>
+              <Link href="/register" className="btn-apply text-lg px-8 py-4">
+                <Zap className="w-5 h-5" /> Apply Now
               </Link>
               <Button 
                 size="lg" 
@@ -203,10 +216,8 @@ export default function Home() {
                         Learn More
                       </Button>
                     </Link>
-                    <Link href="/register" className="w-full">
-                      <Button className="w-full bg-primary/20 text-primary hover:bg-primary hover:text-black border border-primary/50 transition-colors">
-                        Apply Now
-                      </Button>
+                    <Link href="/register" className="btn-apply w-full justify-center">
+                      <Zap className="w-4 h-4" /> Apply Now
                     </Link>
                   </CardFooter>
                 </Card>
@@ -247,7 +258,7 @@ export default function Home() {
       <section className="py-24 bg-[#0a1128] border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Student <span className="text-purple-400">Success</span></h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-orbitron">Student <span className="text-purple-400">Success</span></h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {TESTIMONIALS.map((t, i) => (
@@ -273,16 +284,175 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Meet Our Experts Teaser */}
+      <section className="py-24 bg-[#050a15] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-orbitron">
+            Learn from the <span className="gradient-text">Best Minds</span> in the Industry
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto mb-16">
+            Get mentored by experienced professionals who have built systems at scale.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-8 mb-12">
+            {[
+              { name: "Arjun Mehta", initial: "A", glow: "#00d4ff", role: "Web Dev" },
+              { name: "Priya Sharma", initial: "P", glow: "#a855f7", role: "AI/ML" },
+              { name: "Rahul Gupta", initial: "R", glow: "#22c55e", role: "DevOps" }
+            ].map((expert, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="expert-card glass-panel p-6 rounded-2xl flex flex-col items-center w-48"
+                style={{ "--glow-color": expert.glow } as React.CSSProperties}
+              >
+                <div 
+                  className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 shadow-lg"
+                  style={{ background: `linear-gradient(135deg, ${expert.glow}, transparent)` }}
+                >
+                  {expert.initial}
+                </div>
+                <h4 className="text-white font-bold text-lg font-orbitron">{expert.name}</h4>
+                <p className="text-sm text-gray-400">{expert.role}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <Link href="/experts" className="btn-apply inline-flex">
+            View All Experts
+          </Link>
+        </div>
+      </section>
+
+      {/* Contact Us */}
+      <section className="py-24 bg-[#0a1128] border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-orbitron">
+                Get In <span className="gradient-text">Touch</span>
+              </h2>
+              <p className="text-gray-400 mb-10 leading-relaxed text-lg">
+                Have questions about our programs or need guidance on which course to choose? Our team is here to help you navigate your career path.
+              </p>
+
+              <div className="space-y-6">
+                <motion.div 
+                  initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                  className="flex items-center gap-4 glass-panel p-6 rounded-2xl relative overflow-hidden group"
+                >
+                  <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 3, repeat: Infinity }} className="absolute right-4 top-4 text-primary/10">
+                    <Mail size={64} />
+                  </motion.div>
+                  <div className="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center shrink-0 relative z-10 group-hover:scale-110 transition-transform">
+                    <Mail size={24} />
+                  </div>
+                  <div className="relative z-10">
+                    <h4 className="text-white font-semibold mb-1">Email Us</h4>
+                    <p className="text-gray-400">support@skillverse.in</p>
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+                  className="flex items-center gap-4 glass-panel p-6 rounded-2xl relative overflow-hidden group"
+                >
+                  <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 4, repeat: Infinity }} className="absolute right-4 top-4 text-green-500/10">
+                    <Phone size={64} />
+                  </motion.div>
+                  <div className="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center shrink-0 relative z-10 group-hover:scale-110 transition-transform">
+                    <Phone size={24} />
+                  </div>
+                  <div className="relative z-10">
+                    <h4 className="text-white font-semibold mb-1">WhatsApp</h4>
+                    <p className="text-gray-400">+91 98765 43210</p>
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+                  className="flex items-center gap-4 glass-panel p-6 rounded-2xl relative overflow-hidden group"
+                >
+                  <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 3.5, repeat: Infinity }} className="absolute right-4 top-4 text-pink-500/10">
+                    <MapPin size={64} />
+                  </motion.div>
+                  <div className="w-12 h-12 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center shrink-0 relative z-10 group-hover:scale-110 transition-transform">
+                    <MapPin size={24} />
+                  </div>
+                  <div className="relative z-10">
+                    <h4 className="text-white font-semibold mb-1">Location</h4>
+                    <p className="text-gray-400">Mumbai, Maharashtra, India</p>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+              className="glass-panel p-8 rounded-2xl relative"
+            >
+              <h3 className="text-2xl font-bold text-white mb-6">Send a Message</h3>
+              <form 
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const form = e.target as HTMLFormElement;
+                  form.reset();
+                  toast({
+                    title: "Message sent!",
+                    description: "We'll reply within 24 hours.",
+                  });
+                }}
+                className="space-y-6"
+                id="contact-form"
+              >
+                <div className="relative group pt-4">
+                  <input type="text" id="name" required className="neon-input peer" placeholder=" " />
+                  <label htmlFor="name" className="absolute left-0 top-6 text-gray-400 transition-all duration-300 peer-focus:-top-2 peer-focus:text-primary peer-focus:text-sm peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:text-primary cursor-text">
+                    Your Name
+                  </label>
+                </div>
+                
+                <div className="relative group pt-4">
+                  <input type="email" id="email" required className="neon-input peer" placeholder=" " />
+                  <label htmlFor="email" className="absolute left-0 top-6 text-gray-400 transition-all duration-300 peer-focus:-top-2 peer-focus:text-primary peer-focus:text-sm peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:text-primary cursor-text">
+                    Email Address
+                  </label>
+                </div>
+
+                <div className="relative group pt-4">
+                  <input type="text" id="subject" required className="neon-input peer" placeholder=" " />
+                  <label htmlFor="subject" className="absolute left-0 top-6 text-gray-400 transition-all duration-300 peer-focus:-top-2 peer-focus:text-primary peer-focus:text-sm peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:text-primary cursor-text">
+                    Subject
+                  </label>
+                </div>
+
+                <div className="relative group pt-4">
+                  <textarea id="message" required rows={4} className="neon-input peer resize-none" placeholder=" "></textarea>
+                  <label htmlFor="message" className="absolute left-0 top-6 text-gray-400 transition-all duration-300 peer-focus:-top-2 peer-focus:text-primary peer-focus:text-sm peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:text-sm peer-[:not(:placeholder-shown)]:text-primary cursor-text">
+                    Your Message
+                  </label>
+                </div>
+
+                <button type="submit" className="btn-apply w-full justify-center mt-4">
+                  <Send className="w-4 h-4" /> Send Message
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-24 relative overflow-hidden animated-gradient-bg">
         <div className="absolute inset-0 bg-black/60"></div>
         <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Transform Your Career?</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-orbitron">Ready to Transform Your Career?</h2>
           <p className="text-xl text-gray-300 mb-10">Start Your Learning Journey Today. No hidden fees. Just pure knowledge.</p>
-          <Link href="/register">
-            <Button size="lg" className="text-lg px-12 py-6 rounded-full glow-hover bg-primary text-black font-bold hover:bg-primary/90">
-              Apply Now
-            </Button>
+          <Link href="/register" className="btn-apply text-lg px-12 py-4">
+            <Zap className="w-5 h-5" /> Apply Now
           </Link>
         </div>
       </section>

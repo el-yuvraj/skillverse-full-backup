@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center space-x-2 mb-6">
               <Rocket className="w-6 h-6 text-primary" />
-              <span className="font-bold text-xl tracking-tighter gradient-text">SkillVerse</span>
+              <span className="font-bold text-xl tracking-tighter gradient-text font-orbitron">SkillVerse</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Empowering the next generation of tech leaders with free, industry-relevant internship programs and certifications. Step into the future of education.
@@ -46,10 +46,10 @@ export default function Footer() {
             <h3 className="text-lg font-semibold text-white mb-6">Top Courses</h3>
             <ul className="space-y-3 text-sm text-gray-400">
               <li><Link href="/courses/web-development"><span className="hover:text-primary cursor-pointer transition-colors">Web Development</span></Link></li>
+              <li><Link href="/courses/digital-marketing"><span className="hover:text-primary cursor-pointer transition-colors">Digital Marketing & SEO</span></Link></li>
               <li><Link href="/courses/gen-ai"><span className="hover:text-primary cursor-pointer transition-colors">Generative AI</span></Link></li>
               <li><Link href="/courses/python"><span className="hover:text-primary cursor-pointer transition-colors">Python Programming</span></Link></li>
               <li><Link href="/courses/java"><span className="hover:text-primary cursor-pointer transition-colors">Java Development</span></Link></li>
-              <li><Link href="/courses/devops"><span className="hover:text-primary cursor-pointer transition-colors">DevOps Engineering</span></Link></li>
             </ul>
           </div>
 

@@ -23,6 +23,8 @@ import Java from "@/pages/courses/Java";
 import DevOps from "@/pages/courses/DevOps";
 import ApplicationSupport from "@/pages/courses/ApplicationSupport";
 import ImageGeneration from "@/pages/courses/ImageGeneration";
+import DigitalMarketing from "@/pages/courses/DigitalMarketing";
+import Experts from "@/pages/Experts";
 
 import NotFound from "@/pages/not-found";
 
@@ -39,6 +41,7 @@ function Router() {
           <Route path="/technologies" component={Technologies} />
           <Route path="/register" component={Register} />
           <Route path="/contribution" component={Contribution} />
+          <Route path="/experts" component={Experts} />
           
           <Route path="/courses/web-development" component={WebDevelopment} />
           <Route path="/courses/gen-ai" component={GenAI} />
@@ -47,6 +50,7 @@ function Router() {
           <Route path="/courses/devops" component={DevOps} />
           <Route path="/courses/application-support" component={ApplicationSupport} />
           <Route path="/courses/image-generation" component={ImageGeneration} />
+          <Route path="/courses/digital-marketing" component={DigitalMarketing} />
           
           <Route component={NotFound} />
         </Switch>
