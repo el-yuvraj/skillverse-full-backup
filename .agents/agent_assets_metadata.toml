@@ -6,3 +6,9 @@ id = "42QIKlgG6JMASc-fj4Wsq"
 uri = "file://skillverse-source.tar.gz"
 type = "unspecified"
 title = "SkillVerse Internship Hub — Source Code"
+
+[[outputs]]
+id = "QRit8nOojAcITaMBt0MID"
+uri = "file://skillverse-source.zip"
+type = "unspecified"
+title = "SkillVerse Internship Hub — Source Code (.zip)"
