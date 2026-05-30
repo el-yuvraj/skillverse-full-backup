@@ -26,6 +26,7 @@ import ImageGeneration from "@/pages/courses/ImageGeneration";
 import DigitalMarketing from "@/pages/courses/DigitalMarketing";
 import Experts from "@/pages/Experts";
 
+import Certificate from "@/pages/Certificate";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -51,7 +52,8 @@ function Router() {
           <Route path="/courses/application-support" component={ApplicationSupport} />
           <Route path="/courses/image-generation" component={ImageGeneration} />
           <Route path="/courses/digital-marketing" component={DigitalMarketing} />
-          
+          <Route path="/certificate" component={Certificate} />
+
           <Route component={NotFound} />
         </Switch>
       </main>

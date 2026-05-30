@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, X, Quote, Star, CheckCircle2 } from "lucide-react";
 
@@ -71,11 +72,116 @@ const EXPERTS = [
   }
 ];
 
+type Expert = typeof EXPERTS[0];
+
+function ExpertModal({ expert, onClose }: { expert: Expert; onClose: () => void }) {
+  return createPortal(
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 flex items-center justify-center p-4"
+        style={{ zIndex: 9999, backgroundColor: "rgba(0,0,0,0.80)", backdropFilter: "blur(8px)" }}
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.85, y: 40 }}
+          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          onClick={e => e.stopPropagation()}
+          className="relative w-full max-w-lg rounded-3xl p-8 overflow-hidden"
+          style={{
+            background: "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
+            border: `1px solid ${expert.glow}50`,
+            boxShadow: `0 0 60px ${expert.glow}30, 0 0 120px ${expert.glow}15`,
+          }}
+        >
+          {/* Top glow bar */}
+          <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl" style={{ background: expert.bgGradient }} />
+
+          {/* Close button */}
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          {/* Avatar + name */}
+          <div className="flex items-center gap-4 mb-6">
+            <div
+              className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white flex-shrink-0"
+              style={{ background: expert.bgGradient, boxShadow: `0 0 20px ${expert.glow}60` }}
+            >
+              {expert.name.split(' ').map(n => n[0]).join('')}
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-white font-orbitron">{expert.name}</h3>
+              <p className="text-sm font-semibold" style={{ color: expert.glow }}>{expert.title}</p>
+              <div className="flex items-center gap-1 mt-1">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}
+                <span className="text-xs text-gray-400 ml-1">{expert.exp} yrs exp</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quote */}
+          <div
+            className="relative rounded-2xl p-5 mb-6"
+            style={{ background: `${expert.glow}12`, border: `1px solid ${expert.glow}30` }}
+          >
+            <Quote className="w-8 h-8 absolute -top-3 -left-2 opacity-25" style={{ color: expert.glow }} />
+            <p className="text-gray-200 text-sm leading-relaxed italic pl-4">
+              "{expert.quote}"
+            </p>
+          </div>
+
+          {/* Expertise */}
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-400 mb-3 font-semibold">Areas of Expertise</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {expert.expertise.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.07 }}
+                  className="flex items-center gap-2 text-sm text-gray-300"
+                >
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: expert.glow }} />
+                  {item}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <a
+              href={`https://${expert.domain}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-sm transition-colors hover:opacity-80"
+              style={{ color: expert.glow }}
+            >
+              {expert.domain} <ExternalLink className="w-3 h-3" />
+            </a>
+            <span className="text-xs text-gray-500">SkillVerse Verified Mentor</span>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>,
+    document.body
+  );
+}
+
 export default function Experts() {
-  const [selectedExpert, setSelectedExpert] = useState<typeof EXPERTS[0] | null>(null);
+  const [selectedExpert, setSelectedExpert] = useState<Expert | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#050a15] text-white pt-24 pb-16 overflow-hidden">
+    <div className="min-h-screen bg-[#050a15] text-white pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <motion.h1
@@ -117,34 +223,35 @@ export default function Experts() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="expert-card glass-panel rounded-2xl p-6 group flex flex-col items-center text-center h-full relative"
-                style={{ "--glow-color": expert.glow } as React.CSSProperties}
+                className="glass-panel rounded-2xl p-6 flex flex-col items-center text-center h-full relative group"
+                style={{ border: `1px solid ${expert.glow}20` }}
+                whileHover={{ y: -6, boxShadow: `0 20px 60px ${expert.glow}25` }}
               >
                 <motion.div
-                  animate={{ y: [0, -10, 0], opacity: [0.3, 0.8, 0.3] }}
+                  animate={{ y: [0, -10, 0], opacity: [0.3, 0.7, 0.3] }}
                   transition={{ duration: 3 + i, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-4 -right-4 w-12 h-12 rounded-full blur-xl"
+                  className="absolute -top-4 -right-4 w-12 h-12 rounded-full blur-xl pointer-events-none"
                   style={{ background: expert.glow }}
                 />
 
                 <div className="relative mb-6">
                   <div
-                    className="w-24 h-24 rounded-full flex items-center justify-center text-4xl font-bold text-white shadow-lg group-hover:rotate-12 transition-transform duration-500 relative z-10"
+                    className="w-24 h-24 rounded-full flex items-center justify-center text-4xl font-bold text-white shadow-lg relative z-10 transition-transform duration-500 group-hover:rotate-12"
                     style={{ background: expert.bgGradient }}
                   >
                     {initials}
                   </div>
-                  <div className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-[#050a15] rounded-full z-20 animate-pulse"></div>
+                  <div className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-[#050a15] rounded-full z-20 animate-pulse" />
                   <div
-                    className="absolute inset-0 rounded-full blur-md opacity-50 group-hover:opacity-100 transition-opacity duration-500"
+                    className="absolute inset-0 rounded-full blur-md opacity-40 group-hover:opacity-80 transition-opacity duration-500"
                     style={{ background: expert.glow }}
-                  ></div>
+                  />
                 </div>
 
                 <h3 className="text-2xl font-bold text-white mb-1 font-orbitron">{expert.name}</h3>
                 <p className="gradient-text font-semibold mb-3">{expert.title}</p>
 
-                <div className="w-full bg-white/5 rounded-full h-2 mb-4 overflow-hidden">
+                <div className="w-full bg-white/5 rounded-full h-2 mb-2 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${Math.min(parseInt(expert.exp) * 10, 100)}%` }}
@@ -153,20 +260,24 @@ export default function Experts() {
                     className="h-full rounded-full relative"
                     style={{ background: expert.glow }}
                   >
-                    <div className="absolute right-0 top-0 bottom-0 w-10 bg-white/30 blur-sm"></div>
+                    <div className="absolute right-0 top-0 bottom-0 w-10 bg-white/30 blur-sm" />
                   </motion.div>
                 </div>
                 <p className="text-xs text-gray-400 mb-4 uppercase tracking-widest">{expert.exp} Years Experience</p>
-
                 <p className="text-sm text-gray-300 mb-6 flex-grow">{expert.bio}</p>
 
-                <a href={`https://${expert.domain}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors mb-6">
+                <a
+                  href={`https://${expert.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors mb-6"
+                >
                   {expert.domain} <ExternalLink className="w-3 h-3" />
                 </a>
 
                 <button
                   onClick={() => setSelectedExpert(expert)}
-                  className="w-full py-2.5 rounded-xl font-bold text-sm text-[#050a15] transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                  className="w-full py-2.5 rounded-xl font-bold text-sm text-[#050a15] transition-all duration-300 hover:scale-105 cursor-pointer"
                   style={{ background: expert.glow, boxShadow: `0 0 15px ${expert.glow}40` }}
                 >
                   View Profile
@@ -177,106 +288,9 @@ export default function Experts() {
         </div>
       </div>
 
-      {/* Profile Modal */}
-      <AnimatePresence>
-        {selectedExpert && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ backgroundColor: "rgba(0,0,0,0.75)", backdropFilter: "blur(8px)" }}
-            onClick={() => setSelectedExpert(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 40 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.85, y: 40 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              onClick={e => e.stopPropagation()}
-              className="relative w-full max-w-lg rounded-3xl p-8 overflow-hidden"
-              style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%)",
-                border: `1px solid ${selectedExpert.glow}40`,
-                boxShadow: `0 0 60px ${selectedExpert.glow}30, 0 0 120px ${selectedExpert.glow}15`
-              }}
-            >
-              {/* Top glow bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 rounded-t-3xl" style={{ background: selectedExpert.bgGradient }} />
-
-              {/* Close button */}
-              <button
-                onClick={() => setSelectedExpert(null)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-all"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Avatar + name */}
-              <div className="flex items-center gap-4 mb-6">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold text-white flex-shrink-0"
-                  style={{ background: selectedExpert.bgGradient, boxShadow: `0 0 20px ${selectedExpert.glow}60` }}
-                >
-                  {selectedExpert.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-white font-orbitron">{selectedExpert.name}</h3>
-                  <p className="text-sm font-semibold" style={{ color: selectedExpert.glow }}>{selectedExpert.title}</p>
-                  <div className="flex items-center gap-1 mt-1">
-                    {[...Array(5)].map((_, i) => <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}
-                    <span className="text-xs text-gray-400 ml-1">{selectedExpert.exp} yrs exp</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quote */}
-              <div
-                className="relative rounded-2xl p-5 mb-6"
-                style={{ background: `${selectedExpert.glow}10`, border: `1px solid ${selectedExpert.glow}25` }}
-              >
-                <Quote className="w-8 h-8 absolute -top-3 -left-2 opacity-30" style={{ color: selectedExpert.glow }} />
-                <p className="text-gray-200 text-sm leading-relaxed italic pl-4">
-                  "{selectedExpert.quote}"
-                </p>
-              </div>
-
-              {/* Expertise */}
-              <div>
-                <p className="text-xs uppercase tracking-widest text-gray-400 mb-3 font-semibold">Areas of Expertise</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {selectedExpert.expertise.map((item, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.07 }}
-                      className="flex items-center gap-2 text-sm text-gray-300"
-                    >
-                      <CheckCircle2 className="w-4 h-4 flex-shrink-0" style={{ color: selectedExpert.glow }} />
-                      {item}
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Domain footer */}
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <a
-                  href={`https://${selectedExpert.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-sm transition-colors hover:opacity-80"
-                  style={{ color: selectedExpert.glow }}
-                >
-                  {selectedExpert.domain} <ExternalLink className="w-3 h-3" />
-                </a>
-                <span className="text-xs text-gray-500">SkillVerse Verified Mentor</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {selectedExpert && (
+        <ExpertModal expert={selectedExpert} onClose={() => setSelectedExpert(null)} />
+      )}
     </div>
   );
 }
