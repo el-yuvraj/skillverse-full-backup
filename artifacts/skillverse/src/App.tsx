@@ -27,6 +27,8 @@ import DigitalMarketing from "@/pages/courses/DigitalMarketing";
 import Experts from "@/pages/Experts";
 
 import Certificate from "@/pages/Certificate";
+import Assessment from "@/pages/Assessment";
+import Policy from "@/pages/Policy";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -53,6 +55,8 @@ function Router() {
           <Route path="/courses/image-generation" component={ImageGeneration} />
           <Route path="/courses/digital-marketing" component={DigitalMarketing} />
           <Route path="/certificate" component={Certificate} />
+          <Route path="/assessment" component={Assessment} />
+          <Route path="/policy" component={Policy} />
 
           <Route component={NotFound} />
         </Switch>

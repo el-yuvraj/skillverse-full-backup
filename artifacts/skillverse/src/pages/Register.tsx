@@ -42,6 +42,7 @@ const COURSES = [
   { id: "devops", name: "DevOps" },
   { id: "application-support", name: "Application Support" },
   { id: "image-generation", name: "AI Image Generation" },
+  { id: "digital-marketing", name: "Digital Marketing & SEO" },
 ];
 
 export default function Register() {

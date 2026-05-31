@@ -39,6 +39,8 @@ export default function Footer() {
               <li><Link href="/technologies"><span className="hover:text-primary cursor-pointer transition-colors">Technologies</span></Link></li>
               <li><Link href="/register"><span className="hover:text-primary cursor-pointer transition-colors">Apply Now</span></Link></li>
               <li><Link href="/contribution"><span className="hover:text-primary cursor-pointer transition-colors">Support Us</span></Link></li>
+              <li><Link href="/experts"><span className="hover:text-primary cursor-pointer transition-colors">Our Experts</span></Link></li>
+              <li><Link href="/policy"><span className="hover:text-primary cursor-pointer transition-colors">Terms & Policies</span></Link></li>
             </ul>
           </div>
 
@@ -75,8 +77,8 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
           <p>&copy; 2025 SkillVerse Internship Hub. All Rights Reserved.</p>
           <div className="mt-4 md:mt-0 flex space-x-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <Link href="/policy"><span className="hover:text-white transition-colors cursor-pointer">Terms & Policies</span></Link>
+            <a href="mailto:skillverse.support@gmail.com" className="hover:text-white transition-colors">Contact Us</a>
           </div>
         </div>
       </div>

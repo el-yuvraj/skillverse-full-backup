@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 import {
   BrainCircuit, Sparkles, Cpu, ExternalLink, Palette,
   Code2, FileCode, Coffee, Container, Network,
-  GitBranch, Github, Terminal, Wrench, Layers
+  GitBranch, Github, Terminal, Wrench, Layers,
+  Search, TrendingUp, Share2, BookOpen, Send
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -147,6 +148,56 @@ const TECHNOLOGIES = [
     why: "Accelerates delivery of high-quality software.",
     advantages: ["Faster releases", "Collaboration", "Reliability"],
     scope: "DevOps Engineer, Platform Engineer",
+  },
+  {
+    name: "SEO",
+    icon: Search,
+    gradient: "linear-gradient(135deg, #ec4899, #be185d)",
+    glow: "#ec4899",
+    what: "Search Engine Optimisation — the practice of increasing the quantity and quality of organic traffic to a website through search engine results.",
+    why: "Businesses need organic visibility to reduce paid ad spend and build long-term brand authority.",
+    advantages: ["Long-term traffic", "High ROI vs paid ads", "Brand credibility"],
+    scope: "SEO Specialist, Digital Marketing Executive",
+  },
+  {
+    name: "Google Ads & PPC",
+    icon: TrendingUp,
+    gradient: "linear-gradient(135deg, #f59e0b, #d97706)",
+    glow: "#f59e0b",
+    what: "Pay-Per-Click advertising on Google and other platforms, where businesses bid on keywords to show ads to targeted users.",
+    why: "Fastest way to drive targeted traffic and conversions for businesses of any size.",
+    advantages: ["Immediate results", "Precise targeting", "Measurable ROI"],
+    scope: "PPC Specialist, Performance Marketer",
+  },
+  {
+    name: "Social Media Marketing",
+    icon: Share2,
+    gradient: "linear-gradient(135deg, #8b5cf6, #6d28d9)",
+    glow: "#8b5cf6",
+    what: "Using platforms like Instagram, LinkedIn, Facebook, and YouTube to build brand awareness, engage audiences, and drive conversions.",
+    why: "Billions of users spend hours daily on social media — it's where your audience already is.",
+    advantages: ["Wide reach", "Community building", "Viral potential"],
+    scope: "Social Media Manager, Content Strategist",
+  },
+  {
+    name: "Content Marketing",
+    icon: BookOpen,
+    gradient: "linear-gradient(135deg, #06b6d4, #0284c7)",
+    glow: "#06b6d4",
+    what: "Creating and distributing valuable, relevant content to attract, engage, and retain a defined target audience.",
+    why: "Content drives SEO, builds trust, and nurtures leads through the buyer journey.",
+    advantages: ["Builds authority", "Evergreen traffic", "Low-cost leads"],
+    scope: "Content Strategist, Copywriter, Inbound Marketer",
+  },
+  {
+    name: "Email Marketing",
+    icon: Send,
+    gradient: "linear-gradient(135deg, #10b981, #059669)",
+    glow: "#10b981",
+    what: "Sending targeted emails to prospects and customers to promote products, nurture leads, and maintain engagement.",
+    why: "Email has the highest ROI of any marketing channel — $42 returned per $1 spent on average.",
+    advantages: ["Highest ROI", "Direct audience access", "Automation-friendly"],
+    scope: "Email Marketer, CRM Specialist, Growth Hacker",
   },
 ];
 
